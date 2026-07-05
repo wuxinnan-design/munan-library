@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap');
+
+:root {
+  font-family: 'Noto Sans SC', system-ui, sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+  color: #3D2C1E;
+  background-color: #F5F1E8;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+::selection {
+  background-color: rgba(184, 134, 11, 0.3);
+  color: #2C1F14;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(61, 44, 30, 0.2);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(61, 44, 30, 0.35);
+}
+
+.reader-text {
+  font-family: 'Noto Serif SC', Georgia, serif;
+  line-height: 2;
+  letter-spacing: 0.02em;
+}
+
+.highlight-annotation {
+  background-color: rgba(218, 165, 32, 0.3);
+  border-bottom: 2px solid rgba(184, 134, 11, 0.5);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.highlight-annotation:hover {
+  background-color: rgba(218, 165, 32, 0.45);
+}
+
+.page-turn-left {
+  animation: pageTurnLeft 0.4s ease-in-out;
+}
+
+.page-turn-right {
+  animation: pageTurnRight 0.4s ease-in-out;
+}
+
+@keyframes pageTurnLeft {
+  0% { transform: perspective(1200px) rotateY(0deg); opacity: 1; }
+  50% { transform: perspective(1200px) rotateY(-90deg); opacity: 0.5; }
+  100% { transform: perspective(1200px) rotateY(-180deg); opacity: 0; }
+}
+
+@keyframes pageTurnRight {
+  0% { transform: perspective(1200px) rotateY(180deg); opacity: 0; }
+  50% { transform: perspective(1200px) rotateY(90deg); opacity: 0.5; }
+  100% { transform: perspective(1200px) rotateY(0deg); opacity: 1; }
+}
+
+.glass-effect {
+  background: rgba(250, 247, 240, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.text-shadow-soft {
+  text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.paper-texture {
+  background-image: 
+    linear-gradient(90deg, transparent 0%, rgba(61, 44, 30, 0.02) 50%, transparent 100%),
+    radial-gradient(ellipse at 30% 20%, rgba(184, 134, 11, 0.03) 0%, transparent 50%);
+}
+
+.typing-cursor::after {
+  content: '|';
+  animation: blink 1s step-end infinite;
+  margin-left: 2px;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.draggable {
+  cursor: grab;
+}
+
+.draggable:active {
+  cursor: grabbing;
+}
