@@ -1,0 +1,113 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Noto Sans SC', system-ui, sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #F5F0E8;
+  color: #3D2B1F;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C4B8A8;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A89880;
+}
+
+/* Reader content styles */
+.reader-content p {
+  margin-bottom: 1em;
+  text-indent: 2em;
+  line-height: 1.9;
+}
+
+.reader-content h1, .reader-content h2, .reader-content h3 {
+  font-family: 'Noto Serif SC', serif;
+  margin: 1.2em 0 0.6em;
+}
+
+.reader-content h1 { font-size: 1.5em; }
+.reader-content h2 { font-size: 1.3em; }
+.reader-content h3 { font-size: 1.1em; }
+
+/* Highlight styles */
+.highlight-yellow { background-color: rgba(255, 235, 150, 0.5); }
+.highlight-green { background-color: rgba(180, 220, 180, 0.5); }
+.highlight-blue { background-color: rgba(170, 210, 240, 0.5); }
+.highlight-pink { background-color: rgba(240, 190, 190, 0.5); }
+
+/* Fullscreen mode */
+.reader-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--reader-bg, #F5F0E8);
+}
+
+/* Page flip animation */
+@keyframes flipIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes flipOut {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(-20px); }
+}
+
+.page-flip-in {
+  animation: flipIn 0.25s ease-out;
+}
+.page-flip-out {
+  animation: flipOut 0.25s ease-out;
+}
+
+/* Glass morphism */
+.glass {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.glass-dark {
+  background: rgba(61, 43, 31, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Transition utilities */
+.transition-soft {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
